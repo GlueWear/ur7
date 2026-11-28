@@ -37,7 +37,7 @@
 ::
 ++  manifest
   ^-  @t
-  '{"noltbookVersion":"365K","version":"0.1.0","title":"OU7","summary":"Spy shooter for up to eight players. One map: the Embassy.","permissions":["media","pointer-lock"],"launch":{"href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true},"artifact":{"label":"OU7","href":"/apps/ur7","width":680,"height":560,"media":true,"pointerLock":true},"actions":[{"id":"open","kind":"open","label":"Play OU7","description":"Open your OU7 room.","href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true}]}'
+  '{"noltbookVersion":"365K","version":"0.1.1","title":"OU7","summary":"Spy shooter for up to eight players. One map: the Embassy.","permissions":["media","pointer-lock"],"launch":{"href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true},"artifact":{"label":"OU7","href":"/apps/ur7","width":680,"height":560,"media":true,"pointerLock":true},"actions":[{"id":"open","kind":"open","label":"Play OU7","description":"Open your OU7 room.","href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true}]}'
 ::
 ++  gid-ok
   |=  =gid:ur7
