@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OU7</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0e;--fg:#f4ecd8;--dim:#8f8a7e;--line:#2a2a2e;--err:#ff7a6b;--gold:#e0b45a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding:6px 12px;border-bottom:1px solid var(--line);min-height:36px}
+.brand{font-weight:700;letter-spacing:.35em;color:var(--gold)}
+.status{flex:1;min-width:0;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btns{display:flex;gap:6px}
+button{font:inherit;color:var(--fg);background:none;border:1px solid var(--fg);padding:4px 12px;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{border-color:var(--line);color:var(--dim)}
+button.ghost:hover:not(:disabled){border-color:var(--fg);background:none;color:var(--fg)}
+button.on{background:var(--fg);color:var(--bg)}
+input{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:5px 8px;min-width:0;flex:1}
+input:focus{outline:none;border-color:var(--fg)}
+#stage{position:relative;flex:1;min-height:0;background:#000}
+#gamebox{position:absolute;inset:0}
+#gamebox[hidden]{display:none}
+.panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:var(--bg)}
+.card{width:min(520px,100%);max-height:100%;overflow:auto;border:1px solid var(--line);background:#000;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:6px 0 0;font-size:11px;font-weight:400;letter-spacing:.25em;color:var(--dim)}
+.card h2:first-child{margin-top:0}
+.card p{margin:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:6px}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:420px){.seats{grid-template-columns:1fr}}
+.item{display:flex;gap:6px;align-items:center;border:1px solid var(--line);padding:6px 8px;min-height:34px;min-width:0}
+.item .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .lbl{color:var(--dim);width:1.6em;flex:none}
+.opt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.opt .k{color:var(--dim);width:8.5em;flex:none}
+.opt button{padding:2px 8px;font-size:12px}
+.dim{color:var(--dim)}
+.err{color:var(--err)}
+.keys{color:var(--dim);font-size:12px}
+.results{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.results .r{display:flex;gap:8px}.results .r .w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:14px 20px;background:rgba(0,0,0,.85);border:1px solid var(--line);max-width:calc(100% - 32px);z-index:5}
+.msg .big{font-size:20px;font-weight:700;letter-spacing:.15em}
+.msg .sub{color:var(--dim)}
+.msg[hidden],.panel[hidden]{display:none}
+#stage:fullscreen{background:#000}
+body[data-view=tool] .bar{display:none}
+body[data-view=tool] .panel{padding:12px 14px}
+body[data-view=tool] .card{border:0;padding:0;width:100%;gap:12px}
+/* a phone on its side: the bar folds away while playing; the game's own menu has the rest */
+@media (orientation:landscape) and (max-height:540px){body.playing .bar{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <span class="brand">OU7</span>
+    <span id="status" class="status">connecting…</span>
+    <span id="barBtns" class="btns"></span>
+  </header>
+  <main id="stage">
+    <div id="gamebox" hidden></div>
+    <div id="msg" class="msg" hidden></div>
+    <div id="panel" class="panel" hidden></div>
+  </main>
+</div>
+<script>
+'use strict';
+// %ou7 frontend.
+//
+// Every ship has one room; its agent decides who holds the eight seats (first
+// come, first served) and records the match a seated player starts. The match
+// itself runs in game.js:
+//
+// - The browser of whoever pressed Start runs the match. Every other player's
+//   browser opens a WebRTC connection to it with two data channels: "u"
+//   (unordered, no retries) for inputs and snapshots, "r" (reliable) for kills,
+//   joins and the end. Ships only carry the handshake.
+// - Joining is allowed during a match: a seat taken then joins it. A page that
+//   reloads rejoins on its own. Only the browser running the match can't come
+//   back: if it closes, the match is over.
+
+const VERSION='0.1.0';      // also the cache key for game.js
+const MAX_SLOTS=8;
+const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+const LINK_RETRY_MS=12000;
+// Seats: a seated page tells the host it's still here every HEARTBEAT_MS (the host
+// frees a seat after 90s of silence), and gives the seat up itself after IDLE_MS
+// with no mouse, keyboard or touch here. let, so they can be tuned from the console.
+let IDLE_MS=300000,IDLE_WARN_MS=20000,HEARTBEAT_MS=30000;
+const SHIP_RE=/^~[a-z]{3}(?:[a-z]{3})?(?:-[a-z]{6})*(?:--[a-z]{6}(?:-[a-z]{6})*)?$/;
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function button(label,fn,cls){const b=el('button',cls||'',label);b.addEventListener('click',fn);return b}
+function para(text,cls){return el('p',cls||'',text)}
+function rid(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')}
+
+// ---------- Eyre channel ----------
+// PUTs are serialized (one in flight, the rest batched) so pokes reach the agent,
+// and therefore the other ship, in the order they were made.
+const Chan={ship:null,url:null,id:0,es:null,q:[],busy:false,ack:-1,acked:-1,sub:null,wait:new Map(),ackTimer:null,retry:0};
+function put(url,actions){return fetch(url,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(actions)})}
+async function connect(){
+  if(Chan.es){try{Chan.es.close()}catch(e){}Chan.es=null}
+  if(Chan.url)put(Chan.url,[{id:++Chan.id,action:'delete'}]).catch(()=>{});
+  for(const res of Chan.wait.values())res('reconnected');
+  Chan.wait.clear();
+  Chan.url='/~/channel/ou7-'+Date.now().toString(36)+'-'+rid(6);
+  Chan.id=0;Chan.ack=-1;Chan.acked=-1;Chan.q=[];Chan.busy=false;
+  const url=Chan.url;
+  try{
+    if(!Chan.ship){
+      const r=await fetch('/~/host',{credentials:'include'});
+      if(!r.ok)throw new Error('host '+r.status);
+      Chan.ship=(await r.text()).trim().replace(/^~/,'');
+    }
+    Chan.sub=++Chan.id;
+    const r=await put(url,[{id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ou7',path:'/updates'}]);
+    if(!r.ok)throw new Error('channel '+r.status);
+  }catch(e){
+    if(Chan.url!==url)return;
+    S.error='Cannot reach your ship ('+(e.message||e)+').';renderUI();retryConnect();return;
+  }
+  if(Chan.url!==url)return;
+  const es=new EventSource(url,{withCredentials:true});Chan.es=es;
+  es.onopen=()=>{Chan.retry=0};
+  es.onmessage=onSse;
+  es.onerror=()=>{if(Chan.es!==es)return;try{es.close()}catch(x){}Chan.es=null;retryConnect()};
+}
+function retryConnect(){Chan.retry=Math.min(Chan.retry+1,6);setTimeout(connect,500*Chan.retry)}
+function onSse(e){
+  const n=parseInt(e.lastEventId,10);
+  if(!isNaN(n)&&n>Chan.ack){Chan.ack=n;scheduleAck()}
+  let d;try{d=JSON.parse(e.data)}catch(x){return}
+  if(d.response==='poke'){const res=Chan.wait.get(d.id);if(res){Chan.wait.delete(d.id);res(d.err?String(d.err):null)}return}
+  if(d.id!==Chan.sub)return;
+  if(d.response==='subscribe'){if(d.err){S.error='Subscription refused by %ou7.';renderUI()}return}
+  if(d.response==='diff'){onFact(d.json);return}
+  if(d.response==='quit'){Chan.sub=++Chan.id;enqueue({id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ou7',path:'/updates'})}
+}
+function enqueue(action){Chan.q.push(action);flush()}
+function flush(){
+  if(Chan.busy||!Chan.url||!Chan.ship)return;
+  const batch=Chan.q.splice(0);
+  if(Chan.ack>Chan.acked){batch.push({id:++Chan.id,action:'ack','event-id':Chan.ack});Chan.acked=Chan.ack}
+  if(!batch.length)return;
+  Chan.busy=true;const url=Chan.url;
+  put(url,batch).catch(()=>{}).finally(()=>{
+    if(Chan.url!==url)return;
+    Chan.busy=false;
+    if(Chan.q.length)flush();else if(Chan.ack>Chan.acked)scheduleAck();
+  });
+}
+function scheduleAck(){if(Chan.ackTimer)return;Chan.ackTimer=setTimeout(()=>{Chan.ackTimer=null;flush()},400)}
+// resolves null on ack, or the error text on nack
+function poke(json){return new Promise(res=>{const id=++Chan.id;Chan.wait.set(id,res);enqueue({id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json})})}
+function pokeQuiet(json){enqueue({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json})}
+
+// ---------- rooms (mirrors the agent) ----------
+const S={ready:false,our:null,rooms:{},invites:{},notes:{},gone:{},error:null};
+const UI={view:'boot',room:null,fromLobby:false,err:'',busy:false,toolMsg:'',left:{},ours:{},leaveOnClose:false,last:{},opts:loadOpts()};
+// The browser running a match keeps it in memory, so only the page that saw a
+// match begin may run it. A match we're meant to run but didn't see begin (our
+// last page closed mid-match) is over: end it. Clients can join any match.
+const Seen={};
+function seeRoom(r){
+  const m=r.match,id=m?m.id:'';
+  if(r.gid in Seen){if(id&&Seen[r.gid]!==id)UI.ours[id]=true}
+  Seen[r.gid]=id;
+}
+function onFact(j){
+  if(!j||typeof j!=='object')return;
+  if(j.relay){let m=null;try{m=JSON.parse(j.relay.body)}catch(e){}if(m&&typeof m==='object')onRelay(j.relay.gid,j.relay.from,m);return}
+  if(j.rooms){
+    S.our=j.our;S.rooms={};S.invites={};
+    for(const r of j.rooms){S.rooms[r.gid]=r;seeRoom(r)}
+    for(const i of j.invites||[])S.invites[i.gid]=i.host;
+    S.ready=true;S.error=null;follow();
+  }
+  if(j.room){S.rooms[j.room.gid]=j.room;seeRoom(j.room);delete S.gone[j.room.gid]}
+  if(j.gone){delete S.rooms[j.gone];delete S.invites[j.gone];S.gone[j.gone]=true}
+  if(j.invite)S.invites[j.invite.gid]=j.invite.host;
+  if(j.note)S.notes[j.note.gid]=j.note.text;
+  syncMatch();renderUI();
+}
+async function act(json,failText){
+  const err=await poke(json);
+  if(err){
+    console.warn('[ou7] poke failed',json,err);
+    const why=err==='reconnected'?'connection dropped, try again'
+      :String(err).split('\n').map(l=>l.trim()).filter(Boolean).slice(0,3).join(' / ').slice(0,200);
+    UI.err=(failText||'Your ship refused that.')+' ('+why+')';renderUI();
+  }
+  return !err;
+}
+// Noltbook display names, read from this ship's own %noltbook. A ship without
+// Noltbook, or one with no name set, shows as its @p.
+const Names={};
+function nameOf(ship){
+  if(typeof ship!=='string'||!ship)return '';
+  const e=Names[ship];
+  if(!e||Date.now()-e.at>600000)lookupName(ship);
+  return (e&&e.name)||ship;
+}
+function lookupName(ship){
+  const prev=Names[ship];Names[ship]={name:prev?prev.name:null,at:Date.now()};
+  fetch('/~/scry/noltbook/api/profile/'+encodeURIComponent(ship)+'.json',{credentials:'include'})
+    .then(r=>r.ok?r.json():null)
+    .then(j=>{const n=j&&typeof j.displayName==='string'?j.displayName.trim().slice(0,40):'';if(n!==(Names[ship].name||'')){Names[ship].name=n||null;renderUI()}})
+    .catch(()=>{});
+}
+const named=text=>String(text).replace(/~[a-z]{3,6}(?:-[a-z]{6})*/g,s=>nameOf(s));
+const who=s=>s===S.our?'you':nameOf(s);
+
+const curR=()=>UI.room&&S.rooms[UI.room.gid];
+const seatedIn=(r,ship)=>!!r&&r.slots.includes(ship);
+const inMatch=(r,ship)=>!!r&&!!r.match&&r.match.players.includes(ship);
+function follow(){if(UI.room&&S.ready)pokeQuiet({follow:{gid:UI.room.gid,host:UI.room.host}})}
+function join(){const g=UI.room;UI.err='';delete S.notes[g.gid];act({join:{gid:g.gid,host:g.host}},'Could not take a seat.');renderUI()}
+function leaveRoom(){const g=UI.room;act({leave:{gid:g.gid,host:g.host}})}
+function startMatch(){const g=UI.room;UI.err='';delete S.notes[g.gid];act({start:{gid:g.gid,host:g.host}},'Could not start the match.')}
+function endMatch(){const r=curR(),g=UI.room;if(r&&r.match)act({end:{gid:g.gid,host:g.host,id:r.match.id}})}
+function openRoom(gid,host){UI.room={gid,host};UI.fromLobby=true;UI.err='';follow();syncMatch();renderUI()}
+function backToLobby(){UI.room=null;UI.err='';syncMatch();renderUI()}
+
+// match options, chosen by whoever starts
+function loadOpts(){const d={goal:15,time:10,oneShot:false,weapons:'all'};try{return Object.assign(d,JSON.parse(localStorage.getItem('ou7-opts')||'{}'))}catch(e){return d}}
+function setOpt(k,v){UI.opts[k]=v;try{localStorage.setItem('ou7-opts',JSON.stringify(UI.opts))}catch(e){}renderUI()}
+
+// ---------- one playing page per ship ----------
+// Every page of this ship shares an origin (Noltbook frames and /apps/ou7 tabs
+// alike), so a BroadcastChannel reaches all of them. A seat is played from one
+// page at a time: the holder announces itself every 2s, a newcomer defers to it,
+// "Play here" takes over, and if the holder closes or goes quiet another page
+// showing that room picks it up. Two pages claiming at once: first claim wins.
+const PAGE=rid(10),HOLD_BEAT_MS=2000,HOLD_STALE_MS=5000;
+const Hold={ch:null,mine:{},other:{},beatAt:0,readyAt:0};
+function holdPost(m){if(Hold.ch)try{Hold.ch.postMessage(Object.assign({page:PAGE},m))}catch(e){}}
+function holdChanged(){syncMatch();renderUI()}
+function onHoldMsg(m){
+  if(!m||typeof m!=='object'||m.page===PAGE)return;
+  if(m.t==='who'){for(const gid of Object.keys(Hold.mine))holdPost({t:'hold',gid,claimAt:Hold.mine[gid]});return}
+  const gid=m.gid;if(typeof gid!=='string')return;
+  if(m.t==='drop'){if(Hold.other[gid]&&Hold.other[gid].page===m.page){delete Hold.other[gid];holdChanged()}return}
+  if(m.t!=='hold'&&m.t!=='take')return;
+  const known=Hold.other[gid]&&Hold.other[gid].page===m.page;
+  Hold.other[gid]={page:m.page,seen:performance.now()};
+  const mine=Hold.mine[gid];
+  if(mine!=null){
+    const theirs=Number(m.claimAt)||0;
+    if(m.t==='take'||theirs<mine||(theirs===mine&&m.page<PAGE)){delete Hold.mine[gid];holdChanged()}
+    else holdPost({t:'hold',gid,claimAt:mine});
+  }else if(!known)renderUI();
+}
+try{
+  if(window.BroadcastChannel){
+    Hold.ch=new BroadcastChannel('ou7-seat');Hold.ch.onmessage=e=>onHoldMsg(e.data);
+    Hold.readyAt=performance.now()+400;holdPost({t:'who'});
+    setTimeout(holdChanged,450);
+  }
+}catch(e){Hold.ch=null}
+addEventListener('pagehide',()=>{if(UI.leaveOnClose)leaveOnClose();for(const gid of Object.keys(Hold.mine))holdPost({t:'drop',gid})});
+addEventListener('pageshow',e=>{if(e.persisted&&UI.leaveOnClose)location.reload()});
+// Closing OU7 in Glurff (its × removes this frame) or closing its own tab gives the
+// seat back now, not after the host's 90s timeout; a server's match ends with it.
+// Not inside Noltbook, which rebuilds a chat's app frames whenever the chat
+// re-renders: a player waiting for a match would lose their seat.
+function leaveOnClose(){
+  const r=curR();
+  if(!S.ready||!Chan.url||!Chan.ship||!r||!seatedIn(r,S.our)||!heldHere(r.gid))return;
+  const batch=Chan.q.splice(0);
+  batch.push({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json:{leave:{gid:r.gid,host:r.host}}});
+  try{fetch(Chan.url,{method:'PUT',credentials:'include',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(batch)})}catch(e){}
+}
+const heldHere=gid=>!Hold.ch||Hold.mine[gid]!=null;
+function heldElsewhere(gid){const o=!heldHere(gid)&&Hold.other[gid];return !!o&&performance.now()-o.seen<HOLD_STALE_MS}
+function canPlay(gid){
+  if(heldHere(gid))return true;
+  if(performance.now()<Hold.readyAt||heldElsewhere(gid))return false;
+  Hold.mine[gid]=Date.now();holdPost({t:'hold',gid,claimAt:Hold.mine[gid]});
+  return true;
+}
+function playHere(gid){const r=S.rooms[gid];if(r&&r.match&&r.match.server===S.our)UI.ours[r.match.id]=true;Hold.mine[gid]=Date.now();delete Hold.other[gid];holdPost({t:'take',gid});holdChanged()}
+function holdTick(now){
+  for(const gid of Object.keys(Hold.mine)){
+    const r=S.rooms[gid];
+    if(!r||!seatedIn(r,S.our)||!UI.room||UI.room.gid!==gid){delete Hold.mine[gid];holdPost({t:'drop',gid})}
+  }
+  if(now-Hold.beatAt>=HOLD_BEAT_MS){Hold.beatAt=now;for(const gid of Object.keys(Hold.mine))holdPost({t:'hold',gid,claimAt:Hold.mine[gid]})}
+}
+
+// ---------- heartbeat + idle ----------
+let lastInput=performance.now(),hbAt=0,refollowAt=0;
+for(const ev of ['pointermove','pointerdown','mousemove','keydown','wheel','touchstart'])addEventListener(ev,()=>{lastInput=performance.now()},{passive:true,capture:true});
+function idleLeft(){const r=curR();return r&&seatedIn(r,S.our)&&heldHere(r.gid)?IDLE_MS-(performance.now()-lastInput):null}
+const idleWarn=left=>'Still there? Your seat frees in '+Math.max(1,Math.ceil(left/1000))+'s — move your mouse here.';
+setInterval(()=>{
+  holdTick(performance.now());
+  if(!S.ready||!UI.room)return;
+  const now=performance.now(),r=curR();
+  if(!r){
+    if(S.gone[UI.room.gid]&&UI.room.host!==S.our&&now-refollowAt>30000){refollowAt=now;follow()}
+    return;
+  }
+  if(!seatedIn(r,S.our))return;
+  const had=heldHere(r.gid);
+  if(!canPlay(r.gid))return;                        // another page plays this seat
+  if(!had)holdChanged();
+  const left=IDLE_MS-(now-lastInput);
+  if(left<=0){
+    lastInput=now;
+    S.notes[r.gid]='You were idle for '+Math.round(IDLE_MS/60000)+' minutes, so your seat was freed.';
+    leaveRoom();renderUI();return;
+  }
+  if(left<IDLE_WARN_MS)renderUI();
+  if(now-hbAt>=HEARTBEAT_MS){hbAt=now;pokeQuiet({here:{gid:r.gid,host:r.host}})}
+},1000);
+
+// ---------- WebRTC ----------
+// One connection per player and the server's browser, with two channels.
+function rtcOpen(o){
+  const r={ship:o.ship,peerSid:o.peerSid||null,pc:null,ch:{},open:false,closed:false,sent:false,out:[],ice:[],o};
+  try{r.pc=new RTCPeerConnection({iceServers:ICE})}catch(e){r.closed=true;return r}
+  const pc=r.pc;
+  pc.onicecandidate=e=>{if(e.candidate)rtcSig(r,{k:'ice',c:e.candidate.toJSON()})};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')rtcClose(r)};
+  if(o.offer){
+    rtcBind(r,pc.createDataChannel('u',{ordered:false,maxRetransmits:0}));
+    rtcBind(r,pc.createDataChannel('r',{ordered:true}));
+    pc.createOffer().then(d=>pc.setLocalDescription(d)).then(()=>rtcSig(r,{k:'offer',sdp:pc.localDescription.sdp})).catch(()=>rtcClose(r));
+  }else pc.ondatachannel=e=>rtcBind(r,e.channel);
+  return r;
+}
+function rtcBind(r,dc){
+  if(dc.label!=='u'&&dc.label!=='r'||r.ch[dc.label]){try{dc.close()}catch(e){}return}
+  r.ch[dc.label]=dc;
+  dc.onopen=()=>{if(r.closed||r.open)return;if(r.ch.u&&r.ch.r&&r.ch.u.readyState==='open'&&r.ch.r.readyState==='open'){r.open=true;if(r.o.onopen)r.o.onopen(r)}};
+  dc.onclose=()=>rtcClose(r);
+  dc.onmessage=e=>{if(r.closed||typeof e.data!=='string'||e.data.length>65536)return;let m;try{m=JSON.parse(e.data)}catch(x){return}r.o.onmsg(dc.label,m,r)};
+}
+// candidates wait until our offer/answer has gone out, or they'd reach a peer
+// that has no connection to add them to yet
+function rtcSig(r,s){
+  if(r.closed||!MS)return;
+  if(s.k==='ice'&&!r.sent){r.out.push(s);return}
+  relayTo(r.ship,Object.assign({t:'rtc',m:MS.id,from:MS.sid,to:r.peerSid},s));
+  if(s.k!=='ice'){r.sent=true;for(const x of r.out.splice(0))rtcSig(r,x)}
+}
+async function rtcIncoming(r,s){
+  const pc=r.pc;if(!pc||r.closed)return;
+  try{
+    if(s.k==='offer'){
+      await pc.setRemoteDescription({type:'offer',sdp:s.sdp});
+      await pc.setLocalDescription(await pc.createAnswer());
+      rtcSig(r,{k:'answer',sdp:pc.localDescription.sdp});
+      for(const c of r.ice.splice(0))await pc.addIceCandidate(c);
+    }else if(s.k==='answer'){
+      if(pc.signalingState!=='have-local-offer')return;
+      await pc.setRemoteDescription({type:'answer',sdp:s.sdp});
+      for(const c of r.ice.splice(0))await pc.addIceCandidate(c);
+    }else if(s.k==='ice'&&s.c){
+      if(pc.remoteDescription)await pc.addIceCandidate(s.c);else r.ice.push(s.c);
+    }
+  }catch(e){console.warn('[ou7] webrtc',e);rtcClose(r)}
+}
+function rtcSend(r,label,m){
+  const dc=r&&r.open&&r.ch[label];
+  if(!dc||dc.readyState!=='open')return false;
+  if(label==='u'&&dc.bufferedAmount>262144)return false;     // a slow link drops snapshots, not the page
+  try{dc.send(JSON.stringify(m));return true}catch(e){return false}
+}
+function rtcClose(r,quiet){
+  if(!r||r.closed)return;
+  r.closed=true;const was=r.open;r.open=false;
+  for(const dc of Object.values(r.ch))try{dc.close()}catch(e){}
+  try{if(r.pc)r.pc.close()}catch(e){}
+  if(!quiet&&r.o.onclose)r.o.onclose(r,was);
+}
+function relayTo(ship,m){if(MS)pokeQuiet({relay:{gid:MS.gid,to:ship,body:JSON.stringify(m)}})}
+
+// ---------- the match ----------
+// MS: this page's part in the running match, if it plays in it.
+let MS=null,Game=null,gameLoad=null;
+function loadGame(){
+  if(!gameLoad){gameLoad=import('/apps/ou7/game.js?v='+VERSION).then(m=>{Game=m;return m});gameLoad.catch(()=>{gameLoad=null})}
+  return gameLoad;
+}
+function wantMatch(){
+  const r=curR();
+  if(!r||!r.match||!S.ready||UI.view==='tool')return null;
+  if(!inMatch(r,S.our)||UI.left[r.match.id])return null;
+  if(!canPlay(r.gid))return null;
+  return r;
+}
+function syncMatch(){
+  const r=wantMatch();
+  if(MS&&(!r||r.match.id!==MS.id))endSession();
+  if(r&&MS&&MS.game&&MS.role==='server')MS.game.setPlayers(r.match.players);
+  if(r&&!MS){
+    if(r.match.server!==S.our)beginSession(r);
+    else if(UI.ours[r.match.id])beginSession(r);
+    else{UI.left[r.match.id]='late';act({end:{gid:r.gid,host:r.host,id:r.match.id}})}
+  }
+}
+function beginSession(r){
+  const m=r.match;
+  MS={gid:r.gid,host:r.host,id:m.id,server:m.server,role:m.server===S.our?'server':'client',
+    sid:rid(10),links:new Map(),link:null,game:null,state:'loading',error:null,dialAt:0};
+  $('gamebox').hidden=false;document.body.classList.add('playing');
+  loadGame().then(()=>{
+    if(!MS||MS.id!==m.id)return;
+    launch();
+    if(MS.role==='client')dialServer();
+    updateMsg();renderUI();
+  }).catch(e=>{if(MS&&MS.id===m.id){MS.state='error';MS.error='Could not load the game ('+(e.message||e)+').';updateMsg()}});
+  updateMsg();renderUI();
+}
+function endSession(){
+  if(!MS)return;
+  if(MS.game&&MS.game.over)UI.last[MS.gid]=MS.game.over.standings.map(r=>({ship:r[1],kills:r[2],deaths:r[3]}));
+  if(MS.link)rtcClose(MS.link,true);
+  for(const l of MS.links.values())rtcClose(l,true);
+  if(MS.game)try{MS.game.stop()}catch(e){console.warn(e)}
+  MS=null;$('gamebox').hidden=true;$('gamebox').textContent='';document.body.classList.remove('playing');
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  updateMsg();renderUI();
+}
+function launch(){
+  const id=MS.id;
+  MS.game=Game.start({box:$('gamebox'),role:MS.role,me:S.our,server:MS.server,opts:Object.assign({},UI.opts),
+    send:(ship,ch,m)=>{if(!MS||MS.id!==id)return;if(MS.role==='server'){for(const l of MS.links.values())if(l.ship===ship&&l.open){rtcSend(l,ch,m);return}}else rtcSend(MS.link,ch,m)},
+    names:s=>nameOf(s),
+    onOver:()=>{if(MS&&MS.id===id)endMatch()}});
+  MS.state='playing';
+}
+// clients: one connection to the server's browser; redialed until it opens, and
+// again whenever it drops (the match may still be going)
+function dialServer(){
+  if(!MS||MS.role!=='client')return;
+  if(MS.link)rtcClose(MS.link,true);
+  const id=MS.id;MS.dialAt=performance.now();
+  MS.link=rtcOpen({ship:MS.server,offer:true,
+    onopen:()=>{if(MS&&MS.id===id&&MS.game)MS.game.linkUp(MS.server);updateMsg()},
+    onmsg:(ch,m)=>{if(MS&&MS.id===id&&MS.game)MS.game.receive(MS.server,ch,m)},
+    onclose:(l,was)=>{if(!MS||MS.id!==id||MS.link!==l)return;MS.link=null;if(MS.game)MS.game.linkDown(MS.server);setTimeout(()=>{if(MS&&MS.id===id&&!MS.link)dialServer()},was?1000:3000)}});
+  setTimeout(()=>{if(MS&&MS.id===id&&MS.link&&!MS.link.open&&performance.now()-MS.dialAt>=LINK_RETRY_MS-50)dialServer()},LINK_RETRY_MS);
+}
+function onRelay(gid,from,m){
+  if(!MS||MS.gid!==gid||m.t!=='rtc'||m.m!==MS.id||typeof m.from!=='string')return;
+  const r=curR();
+  if(MS.role==='server'){
+    if(!r||!r.match||!r.match.players.includes(from)||from===S.our)return;
+    let l=MS.links.get(m.from);
+    if(!l&&m.k==='offer'){
+      // one connection per player ship: a redial replaces the old one
+      for(const [k,old] of MS.links)if(old.ship===from){rtcClose(old,true);MS.links.delete(k)}
+      l=rtcOpen({ship:from,peerSid:m.from,offer:false,
+        onopen:()=>updateMsg(),
+        onmsg:(ch,msg,l)=>{if(MS&&MS.game)MS.game.receive(l.ship,ch,msg)},
+        onclose:l=>{if(!MS)return;if(MS.links.get(l.peerSid)===l){MS.links.delete(l.peerSid);if(MS.game&&![...MS.links.values()].some(x=>x.ship===l.ship))MS.game.linkDown(l.ship)}}});
+      MS.links.set(m.from,l);
+    }
+    if(l&&l.ship===from)rtcIncoming(l,m);
+  }else{
+    const l=MS.link;
+    if(!l||from!==MS.server||m.to!==MS.sid)return;
+    if(!l.peerSid&&m.k==='answer')l.peerSid=m.from;
+    if(m.from===l.peerSid)rtcIncoming(l,m);
+  }
+}
+function fullscreen(){const g=$('stage');if(g.requestFullscreen)g.requestFullscreen().catch(()=>{})}
+
+// ---------- overlays over the game ----------
+function msgState(){
+  if(!MS)return null;
+  if(MS.state==='error')return{key:'err',big:'CAN’T START',text:MS.error,btn:true};
+  if(!MS.game)return{key:'load',big:'LOADING',text:'The Embassy…'};
+  return null;
+}
+let msgKey='';
+function updateMsg(){
+  const st=msgState(),key=st?st.key:'';
+  if(key===msgKey)return;msgKey=key;
+  const box=$('msg');box.textContent='';
+  if(!st){box.hidden=true;return}
+  box.append(el('div','big',st.big));
+  if(st.text)box.append(el('div','sub',named(st.text)));
+  // leaving marks the match done for this page, or syncMatch would restart it
+  if(st.btn)box.append(button('Back to the room',()=>{if(MS)UI.left[MS.id]=true;endSession()}));
+  box.hidden=false;
+}
+function statusText(){
+  if(!S.ready)return S.error?'offline':'connecting…';
+  if(MS){
+    const r=curR(),n=r&&r.match?r.match.players.length:1;
+    if(MS.role==='server'){const open=[...MS.links.values()].filter(l=>l.open).length;return n===1?'playing solo — others can join any time':'you’re running the match · '+n+' players · '+open+'/'+(n-1)+' connected'}
+    return 'match on '+who(MS.server)+'’s browser · '+n+' players'+(MS.link&&MS.link.open?'':' · connecting…');
+  }
+  const r=curR();
+  if(UI.room)return r&&r.match?'match in progress':UI.room.host===S.our?'your room':nameOf(UI.room.host)+'’s room';
+  return S.our?nameOf(S.our):'';
+}
+
+// ---------- panels ----------
+const shipInput=el('input');shipInput.placeholder='~sampel-palnet';shipInput.spellcheck=false;shipInput.autocomplete='off';
+shipInput.addEventListener('keydown',e=>{if(e.key==='Enter')invite()});
+async function invite(){
+  let v=shipInput.value.trim().toLowerCase();if(v&&v[0]!=='~')v='~'+v;
+  if(!SHIP_RE.test(v)){UI.err='Enter a ship, like ~sampel-palnet.';renderUI();return}
+  if(v===S.our){UI.err='That’s you.';renderUI();return}
+  UI.err='';
+  if(await act({invite:{gid:UI.room.gid,who:v}},'Invite failed.')){shipInput.value='';S.notes[UI.room.gid]='Invited '+v+'.';renderUI()}
+}
+// one room per ship, filed under the ship's name without the sig
+const roomOf=host=>({gid:host.slice(1),host});
+function myRoom(){const g=S.our.slice(1);pokeQuiet({host:{gid:g}});openRoom(g,S.our)}
+function joinInvite(gid,host){delete S.invites[gid];openRoom(gid,host);join()}
+function roomLabel(r){
+  const n=r.slots.length;
+  return (r.host===S.our?'Your room':nameOf(r.host)+'’s room')+' — '+(r.match?'match on, '+n+' in':n+' / '+MAX_SLOTS+' in');
+}
+function lobbyCard(){
+  const c=el('div','card');
+  c.append(el('h2',null,'OU7'),para('A spy shooter for up to eight. One map: the Embassy — ballroom, courtyard, offices, library, rooftop and the vault below. Invite ships to your room and start whenever you’re ready; anyone can join mid-match.','dim'),
+    el('div','row').appendChild(button('Your room',myRoom)).parentNode);
+  if(UI.err)c.append(el('div','err',UI.err));
+  const inv=Object.entries(S.invites);
+  if(inv.length){
+    const list=el('div','list');
+    for(const [gid,host] of inv){
+      const it=el('div','item'),w=el('div','who',nameOf(host)+' invites you');w.title=host;
+      it.append(w,button('Join',()=>joinInvite(gid,host)),button('Decline',()=>act({dismiss:{gid}}),'ghost'));
+      list.append(it);
+    }
+    c.append(el('h2',null,'INVITES'),list);
+  }
+  const mine=Object.values(S.rooms).filter(r=>r.host!==S.our&&seatedIn(r,S.our)&&!S.invites[r.gid]).sort((a,b)=>b.created-a.created);
+  if(mine.length){
+    const list=el('div','list');
+    for(const r of mine){
+      const it=el('div','item'),w=el('div','who',roomLabel(r));w.title=w.textContent;
+      it.append(w,button('Open',()=>openRoom(r.gid,r.host)),
+        button('Leave',()=>{act({leave:{gid:r.gid,host:r.host}});act({dismiss:{gid:r.gid}})},'ghost'));
+      list.append(it);
+    }
+    c.append(el('h2',null,'OTHER ROOMS'),list);
+  }
+  return c;
+}
+function optRow(label,key,choices){
+  const r=el('div','opt');r.append(el('span','k',label));
+  for(const [v,t] of choices)r.append(button(t,()=>setOpt(key,v),UI.opts[key]===v?'on':'ghost'));
+  return r;
+}
+function resultsBox(list){
+  const b=el('div','results');b.append(el('div','dim','LAST MATCH'));
+  list.slice(0,8).forEach((x,i)=>{const r=el('div','r');r.append(el('span','dim',String(i+1)),el('span','w',who(x.ship)),el('span',null,x.kills+' / '+x.deaths));b.append(r)});
+  return b;
+}
+function roomCard(){
+  const g=UI.room,r=curR(),c=el('div','card'),note=S.notes[g.gid];
+  c.append(el('h2',null,'OU7 ROOM'));
+  if(!r){
+    const mine=g.host===S.our;
+    if(mine&&S.gone[g.gid])pokeQuiet({host:{gid:g.gid}});       // our room is always there; make it if it isn't
+    if(!S.gone[g.gid]||mine)c.append(para('Looking for '+(mine?'your':nameOf(g.host)+'’s')+' room…','dim'));
+    else c.append(para('Can’t find '+nameOf(g.host)+'’s room. OU7 may need installing or updating on their ship.'));
+  }else{
+    const me=seatedIn(r,S.our),away=me&&heldElsewhere(r.gid);
+    c.append(para((r.host===S.our?'Your room.':nameOf(r.host)+' is hosting.')+' Deathmatch at the Embassy, up to '+MAX_SLOTS+' players.','dim'));
+    const list=el('div','seats');
+    for(let i=0;i<MAX_SLOTS;i++){
+      const s=r.slots[i],it=el('div','item');
+      it.append(el('span','lbl',String(i+1)));
+      const w=el('span','who'+(s?'':' dim'),s?who(s)+(r.match&&r.match.server===s?' · running it':''):'open');if(s)w.title=s;
+      it.append(w);list.append(it);
+    }
+    c.append(list);
+    const acts=el('div','row');
+    if(r.match){
+      const playing=inMatch(r,S.our);
+      c.append(para(playing?(UI.left[r.match.id]==='late'?'Ending your last match — the page running it closed.'
+        :UI.left[r.match.id]?'You left this match.':away?'You’re playing in another tab or window.':'Joining the match…')
+        :'A match is on ('+r.match.players.length+' players). Take a seat to jump in.','dim'));
+      if(!me&&r.slots.length<MAX_SLOTS)acts.append(button('Join the match',join));
+      if(playing&&away)acts.append(button('Play here',()=>playHere(r.gid)));
+      if(playing&&UI.left[r.match.id]===true)acts.append(button('Rejoin',()=>{delete UI.left[r.match.id];syncMatch();renderUI()}));
+      if(me)acts.append(button('Leave',leaveRoom,'ghost'));
+      if(playing||r.host===S.our)acts.append(button('End match',endMatch,'ghost'));
+    }else{
+      if(!me&&r.slots.length<MAX_SLOTS)acts.append(button('Join',join));
+      if(me&&!away)acts.append(button('Start match',startMatch));
+      if(away)acts.append(button('Play here',()=>playHere(r.gid)));
+      if(me)acts.append(button('Leave',leaveRoom,'ghost'));
+    }
+    if(acts.childNodes.length)c.append(acts);
+    if(me&&!away&&!r.match){
+      c.append(el('h2',null,'IF YOU START'));
+      c.append(optRow('Kills to win','goal',[[10,'10'],[15,'15'],[25,'25'],[0,'None']]),
+        optRow('Time limit','time',[[5,'5 min'],[10,'10 min'],[15,'15 min'],[0,'None']]),
+        optRow('Weapons','weapons',[['all','All'],['pistols','Pistols only']]),
+        optRow('One-shot kills','oneShot',[[false,'Off'],[true,'On']]));
+      if(r.slots.length===1)c.append(para('Start now to look around alone; others can join any time.','dim'));
+    }
+    if(away&&!r.match)c.append(para('You’re in this room in another tab or window.','dim'));
+    if(r.host===S.our){
+      const row=el('div','row'),slot=el('span');slot.dataset.slot='ship';
+      row.append(slot,button('Invite',invite,'ghost'));c.append(row);
+    }
+    if(UI.last[g.gid]&&!r.match)c.append(resultsBox(UI.last[g.gid]));
+    const il=idleLeft();if(il!=null&&il<IDLE_WARN_MS&&!MS)c.append(el('div','err',idleWarn(il)));
+    c.append(para(matchMedia('(pointer: coarse)').matches?'Touch: left thumb moves, right thumb looks; FIRE, AIM, RELOAD, WEAPON buttons.'
+      :'Click to play · WASD move · mouse look · click fire · hold right button or Shift to aim · R reload · Q or wheel switches weapon · Tab scores','keys'));
+  }
+  if(note)c.append(el('div','err',named(note)));
+  if(UI.err)c.append(el('div','err',UI.err));
+  return c;
+}
+function toolCard(){
+  const c=el('div','card'),b=button(UI.busy?'Dropping…':'Drop room',dropRoom);
+  b.disabled=UI.busy;
+  c.append(para('Drop an OU7 room into this note. Up to eight players; anyone here can join, even mid-match.'),b);
+  if(UI.toolMsg)c.append(el('div','err',UI.toolMsg));
+  return c;
+}
+function msgCard(title,text){const c=el('div','card');c.append(el('h2',null,title),para(text));return c}
+// Swap in new DOM only when it differs: a redundant rebuild between mousedown and
+// mouseup would eat the click.
+function place(box,node){
+  const html=node?node.outerHTML:'';
+  if(box._html===html)return;
+  box._html=html;box.textContent='';if(node)box.append(node);
+}
+function renderUI(){
+  const hadFocus=document.activeElement===shipInput,btns=el('span','btns');
+  let card=null;
+  if(!S.ready)card=msgCard(S.error?'OFFLINE':'CONNECTING',S.error||'Reaching your ship…');
+  else if(UI.view==='tool')card=toolCard();
+  else if(UI.view==='bad')card=msgCard('OU7','This artifact has no room in it.');
+  else if(UI.room){
+    if(MS){
+      if(document.fullscreenEnabled)btns.append(button('Fullscreen',fullscreen,'ghost'));
+      btns.append(button('Leave',leaveRoom,'ghost'),button('End match',endMatch,'ghost'));
+    }
+    else card=roomCard();
+    if(UI.fromLobby&&!MS)btns.append(button('Back',backToLobby,'ghost'));
+  }
+  else card=lobbyCard();
+  place($('barBtns'),btns.childNodes.length?btns:null);place($('panel'),card);$('panel').hidden=!card;
+  const slot=$('panel').querySelector('[data-slot=ship]');if(slot)slot.replaceWith(shipInput);
+  if(hadFocus&&shipInput.isConnected)shipInput.focus();
+}
+setInterval(()=>{$('status').textContent=statusText()},500);
+
+// ---------- Noltbook bridge + boot ----------
+// Works three ways: inside Noltbook (nb:init says which surface), inside any
+// other same-origin iframe (Glurff app spots), or as a plain page.
+// ?host= opens one room.
+const NB={session:null,ctx:null},framed=window.parent!==window;
+function nbSend(type,payload){if(framed)window.parent.postMessage({source:'noltbook-plugin',protocol:1,session:NB.session,type,payload:payload||{}},'*')}
+addEventListener('message',e=>{
+  if(!framed||e.source!==window.parent)return;
+  const d=e.data;if(!d||d.source!=='noltbook-host'||d.protocol!==1)return;
+  if(d.type==='nb:init'){if(!NB.ctx){NB.session=d.session;NB.ctx=d.payload||{};boot(NB.ctx)}return}
+  if(d.session!==NB.session)return;
+  if(d.type==='nb:publish-result'){
+    const p=d.payload||{};
+    if(p.ok){nbSend('nb:close');return}
+    UI.busy=false;UI.toolMsg='Could not add the room to this note.';
+    renderUI();
+  }
+});
+async function dropRoom(){
+  if(UI.busy)return;
+  UI.busy=true;UI.toolMsg='';renderUI();
+  const gid=S.our.slice(1);
+  if(!await act({host:{gid}})){UI.busy=false;UI.toolMsg='Could not set up your room.';renderUI();return}
+  nbSend('nb:publish',{name:'OU7',data:{kind:'ou7-room',gid,host:S.our}});
+}
+// an artifact or a Glurff spot only needs to name the host
+function roomFrom(d){
+  if(!d||typeof d!=='object')return null;
+  if(d.kind!=null&&d.kind!=='ou7-room')return null;
+  const host=String(d.host||'');
+  return SHIP_RE.test(host)?roomOf(host):null;
+}
+function boot(ctx){
+  if(UI.view!=='boot')return;
+  const mode=ctx&&ctx.mode;
+  if(mode==='private-tool')UI.view='tool';
+  else if(mode==='note-artifact'){const r=roomFrom(ctx.artifact&&ctx.artifact.data);UI.view=r?'room':'bad';UI.room=r}
+  else{
+    const q=new URLSearchParams(location.search);
+    const r=roomFrom({host:q.get('host')})||roomFrom(ctx&&ctx.context);
+    UI.view=r?'room':'lobby';UI.room=r;
+  }
+  document.body.dataset.view=UI.view;
+  UI.leaveOnClose=!framed||!!(ctx&&ctx.host&&ctx.host.app==='glurff');
+  if(UI.view==='tool')nbSend('nb:resize',{width:420,height:200});
+  else if(mode==='note-artifact')nbSend('nb:resize',{height:560});
+  renderUI();connect();
+  if(UI.view!=='tool')setTimeout(()=>loadGame().catch(()=>{}),1500);    // warm the cache while the room is open
+}
+if(framed){
+  window.parent.postMessage({source:'noltbook-plugin',protocol:1,type:'nb:ready'},'*');
+  setTimeout(()=>{if(UI.view==='boot')boot(null)},1500);
+}else boot(null);
+</script>
+</body>
+</html>
