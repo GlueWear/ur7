@@ -72,7 +72,7 @@ body[data-view=tool] .card{border:0;padding:0;width:100%;gap:12px}
 </div>
 <script>
 'use strict';
-// %ou7 frontend.
+// %ur7 frontend.
 //
 // Every ship has one room; its agent decides who holds the eight seats (first
 // come, first served) and records the match a seated player starts. The match
@@ -112,7 +112,7 @@ async function connect(){
   if(Chan.url)put(Chan.url,[{id:++Chan.id,action:'delete'}]).catch(()=>{});
   for(const res of Chan.wait.values())res('reconnected');
   Chan.wait.clear();
-  Chan.url='/~/channel/ou7-'+Date.now().toString(36)+'-'+rid(6);
+  Chan.url='/~/channel/ur7-'+Date.now().toString(36)+'-'+rid(6);
   Chan.id=0;Chan.ack=-1;Chan.acked=-1;Chan.q=[];Chan.busy=false;
   const url=Chan.url;
   try{
@@ -122,7 +122,7 @@ async function connect(){
       Chan.ship=(await r.text()).trim().replace(/^~/,'');
     }
     Chan.sub=++Chan.id;
-    const r=await put(url,[{id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ou7',path:'/updates'}]);
+    const r=await put(url,[{id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ur7',path:'/updates'}]);
     if(!r.ok)throw new Error('channel '+r.status);
   }catch(e){
     if(Chan.url!==url)return;
@@ -141,9 +141,9 @@ function onSse(e){
   let d;try{d=JSON.parse(e.data)}catch(x){return}
   if(d.response==='poke'){const res=Chan.wait.get(d.id);if(res){Chan.wait.delete(d.id);res(d.err?String(d.err):null)}return}
   if(d.id!==Chan.sub)return;
-  if(d.response==='subscribe'){if(d.err){S.error='Subscription refused by %ou7.';renderUI()}return}
+  if(d.response==='subscribe'){if(d.err){S.error='Subscription refused by %ur7.';renderUI()}return}
   if(d.response==='diff'){onFact(d.json);return}
-  if(d.response==='quit'){Chan.sub=++Chan.id;enqueue({id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ou7',path:'/updates'})}
+  if(d.response==='quit'){Chan.sub=++Chan.id;enqueue({id:Chan.sub,action:'subscribe',ship:Chan.ship,app:'ur7',path:'/updates'})}
 }
 function enqueue(action){Chan.q.push(action);flush()}
 function flush(){
@@ -160,8 +160,8 @@ function flush(){
 }
 function scheduleAck(){if(Chan.ackTimer)return;Chan.ackTimer=setTimeout(()=>{Chan.ackTimer=null;flush()},400)}
 // resolves null on ack, or the error text on nack
-function poke(json){return new Promise(res=>{const id=++Chan.id;Chan.wait.set(id,res);enqueue({id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json})})}
-function pokeQuiet(json){enqueue({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json})}
+function poke(json){return new Promise(res=>{const id=++Chan.id;Chan.wait.set(id,res);enqueue({id,action:'poke',ship:Chan.ship,app:'ur7',mark:'ur7-action',json})})}
+function pokeQuiet(json){enqueue({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ur7',mark:'ur7-action',json})}
 
 // ---------- rooms (mirrors the agent) ----------
 const S={ready:false,our:null,rooms:{},invites:{},notes:{},gone:{},error:null};
@@ -193,7 +193,7 @@ function onFact(j){
 async function act(json,failText){
   const err=await poke(json);
   if(err){
-    console.warn('[ou7] poke failed',json,err);
+    console.warn('[ur7] poke failed',json,err);
     const why=err==='reconnected'?'connection dropped, try again'
       :String(err).split('\n').map(l=>l.trim()).filter(Boolean).slice(0,3).join(' / ').slice(0,200);
     UI.err=(failText||'Your ship refused that.')+' ('+why+')';renderUI();
@@ -231,11 +231,11 @@ function openRoom(gid,host){UI.room={gid,host};UI.fromLobby=true;UI.err='';follo
 function backToLobby(){UI.room=null;UI.err='';syncMatch();renderUI()}
 
 // match options, chosen by whoever starts
-function loadOpts(){const d={goal:15,time:10,oneShot:false,weapons:'all'};try{return Object.assign(d,JSON.parse(localStorage.getItem('ou7-opts')||'{}'))}catch(e){return d}}
-function setOpt(k,v){UI.opts[k]=v;try{localStorage.setItem('ou7-opts',JSON.stringify(UI.opts))}catch(e){}renderUI()}
+function loadOpts(){const d={goal:15,time:10,oneShot:false,weapons:'all'};try{return Object.assign(d,JSON.parse(localStorage.getItem('ur7-opts')||'{}'))}catch(e){return d}}
+function setOpt(k,v){UI.opts[k]=v;try{localStorage.setItem('ur7-opts',JSON.stringify(UI.opts))}catch(e){}renderUI()}
 
 // ---------- one playing page per ship ----------
-// Every page of this ship shares an origin (Noltbook frames and /apps/ou7 tabs
+// Every page of this ship shares an origin (Noltbook frames and /apps/ur7 tabs
 // alike), so a BroadcastChannel reaches all of them. A seat is played from one
 // page at a time: the holder announces itself every 2s, a newcomer defers to it,
 // "Play here" takes over, and if the holder closes or goes quiet another page
@@ -261,7 +261,7 @@ function onHoldMsg(m){
 }
 try{
   if(window.BroadcastChannel){
-    Hold.ch=new BroadcastChannel('ou7-seat');Hold.ch.onmessage=e=>onHoldMsg(e.data);
+    Hold.ch=new BroadcastChannel('ur7-seat');Hold.ch.onmessage=e=>onHoldMsg(e.data);
     Hold.readyAt=performance.now()+400;holdPost({t:'who'});
     setTimeout(holdChanged,450);
   }
@@ -276,7 +276,7 @@ function leaveOnClose(){
   const r=curR();
   if(!S.ready||!Chan.url||!Chan.ship||!r||!seatedIn(r,S.our)||!heldHere(r.gid))return;
   const batch=Chan.q.splice(0);
-  batch.push({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ou7',mark:'ou7-action',json:{leave:{gid:r.gid,host:r.host}}});
+  batch.push({id:++Chan.id,action:'poke',ship:Chan.ship,app:'ur7',mark:'ur7-action',json:{leave:{gid:r.gid,host:r.host}}});
   try{fetch(Chan.url,{method:'PUT',credentials:'include',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(batch)})}catch(e){}
 }
 const heldHere=gid=>!Hold.ch||Hold.mine[gid]!=null;
@@ -368,7 +368,7 @@ async function rtcIncoming(r,s){
     }else if(s.k==='ice'&&s.c){
       if(pc.remoteDescription)await pc.addIceCandidate(s.c);else r.ice.push(s.c);
     }
-  }catch(e){console.warn('[ou7] webrtc',e);rtcClose(r)}
+  }catch(e){console.warn('[ur7] webrtc',e);rtcClose(r)}
 }
 function rtcSend(r,label,m){
   const dc=r&&r.open&&r.ch[label];
@@ -389,7 +389,7 @@ function relayTo(ship,m){if(MS)pokeQuiet({relay:{gid:MS.gid,to:ship,body:JSON.st
 // MS: this page's part in the running match, if it plays in it.
 let MS=null,Game=null,gameLoad=null;
 function loadGame(){
-  if(!gameLoad){gameLoad=import('/apps/ou7/game.js?v='+VERSION).then(m=>{Game=m;return m});gameLoad.catch(()=>{gameLoad=null})}
+  if(!gameLoad){gameLoad=import('/apps/ur7/game.js?v='+VERSION).then(m=>{Game=m;return m});gameLoad.catch(()=>{gameLoad=null})}
   return gameLoad;
 }
 function wantMatch(){
@@ -682,12 +682,12 @@ async function dropRoom(){
   UI.busy=true;UI.toolMsg='';renderUI();
   const gid=S.our.slice(1);
   if(!await act({host:{gid}})){UI.busy=false;UI.toolMsg='Could not set up your room.';renderUI();return}
-  nbSend('nb:publish',{name:'OU7',data:{kind:'ou7-room',gid,host:S.our}});
+  nbSend('nb:publish',{name:'OU7',data:{kind:'ur7-room',gid,host:S.our}});
 }
 // an artifact or a Glurff spot only needs to name the host
 function roomFrom(d){
   if(!d||typeof d!=='object')return null;
-  if(d.kind!=null&&d.kind!=='ou7-room')return null;
+  if(d.kind!=null&&d.kind!=='ur7-room')return null;
   const host=String(d.host||'');
   return SHIP_RE.test(host)?roomOf(host):null;
 }

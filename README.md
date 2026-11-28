@@ -17,10 +17,11 @@ Noltbook notes, and in Glurff.
 ## Install
 
 ```
-|install ~nolset %ou7
+|install ~nolset %ur7
 ```
 
-Then open **OU7** from your home screen, or go to `/apps/ou7` on your ship.
+Then open **OU7** from your home screen, or go to `/apps/ur7` on your ship.
+The app is called OU7; its desk and agent are named `%ur7`.
 
 ## Play
 
@@ -68,7 +69,7 @@ AIM, RELOAD and WEAPON buttons; dragging from FIRE turns while you shoot.
 
 ## How it works
 
-- `app/ou7.hoon` keeps your room: who holds the eight seats and the match in
+- `app/ur7.hoon` keeps your room: who holds the eight seats and the match in
   progress. Other ships follow it on `/room/<gid>`, and it carries page-to-page
   messages (`%relay`) between ships.
   - A seat that sends no heartbeat for 90 seconds is freed.
@@ -90,7 +91,7 @@ AIM, RELOAD and WEAPON buttons; dragging from FIRE turns while you shoot.
 - If the browser running the match closes, the match is over. Anyone else can
   drop out and come back. A Noltbook frame that is rebuilt rejoins as the same
   player.
-- `lib/ou7/game.js` is the whole game:
+- `lib/ur7/game.js` is the whole game:
   - the map, as axis-aligned boxes;
   - movement and collision;
   - the match rules;
@@ -99,7 +100,7 @@ AIM, RELOAD and WEAPON buttons; dragging from FIRE turns while you shoot.
 
   Textures are drawn into canvases and sounds are synthesized, so the desk has
   no art or audio files.
-- `lib/ou7/index.html` is the page: rooms, seats, options, WebRTC and the
+- `lib/ur7/index.html` is the page: rooms, seats, options, WebRTC and the
   Noltbook bridge.
 - `game.js` and `three.js` are cached for good under a version in their URL.
   `VERSION` in `index.html` must change with every release.
@@ -108,5 +109,5 @@ Built for `[%zuse 408]`.
 
 ## Licence
 
-MIT for OU7's own code; see [LICENSE](LICENSE). three.js (`lib/ou7/three.js`)
-keeps its own MIT notice, in `lib/ou7/licenses.txt`.
+MIT for OU7's own code; see [LICENSE](LICENSE). three.js (`lib/ur7/three.js`)
+keeps its own MIT notice, in `lib/ur7/licenses.txt`.

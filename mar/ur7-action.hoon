@@ -1,4 +1,4 @@
-::  mar/ou7-action -- frontend pokes, parsed from JSON.
+::  mar/ur7-action -- frontend pokes, parsed from JSON.
 ::
 ::    {"host":{"gid":"sampel-palnet"}}
 ::    {"invite":{"gid":"sampel-palnet","who":"~zod"}}
@@ -11,14 +11,14 @@
 ::    {"dismiss":{"gid":"sampel-palnet"}}
 ::    {"relay":{"gid":"sampel-palnet","to":"~zod","body":"{...}"}}
 ::
-/-  ou7
-|_  act=action:ou7
+/-  ur7
+|_  act=action:ur7
 ++  grab
   |%
-  ++  noun  action:ou7
+  ++  noun  action:ur7
   ++  json
     |=  jon=^json
-    ^-  action:ou7
+    ^-  action:ur7
     =,  dejs:format
     %.  jon
     %-  of

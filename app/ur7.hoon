@@ -1,4 +1,4 @@
-::  ou7 -- spy shooter rooms for up to eight players.
+::  ur7 -- spy shooter rooms for up to eight players.
 ::
 ::  Every ship has one room.  This agent keeps ours (who holds which seat,
 ::  the match in progress), mirrors rooms we follow on other ships, carries
@@ -9,7 +9,7 @@
 ::  Seated pages send a %here every 30s.  A seat that goes quiet for
 ::  seat-timeout is freed by a sweep that only runs while someone is seated.
 ::
-/-  ou7
+/-  ur7
 /+  default-agent, dbug, server
 |%
 +$  versioned-state
@@ -17,11 +17,11 @@
   ==
 +$  state-0
   $:  %0
-      rooms=(map gid:ou7 room:ou7)              ::  hosted here: our one room
-      seen=(map [gid:ou7 @p] @da)               ::  last heartbeat per seat
+      rooms=(map gid:ur7 room:ur7)              ::  hosted here: our one room
+      seen=(map [gid:ur7 @p] @da)               ::  last heartbeat per seat
       sweep=(unit @da)                          ::  idle sweep, when armed
-      mirror=(map gid:ou7 room:ou7)             ::  followed elsewhere
-      invites=(map gid:ou7 @p)                  ::  gid -> host
+      mirror=(map gid:ur7 room:ur7)             ::  followed elsewhere
+      invites=(map gid:ur7 @p)                  ::  gid -> host
   ==
 +$  card  card:agent:gall
 ::
@@ -37,10 +37,10 @@
 ::
 ++  manifest
   ^-  @t
-  '{"noltbookVersion":"365K","version":"0.1.0","title":"OU7","summary":"Spy shooter for up to eight players. One map: the Embassy.","permissions":["media","pointer-lock"],"launch":{"href":"/apps/ou7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true},"artifact":{"label":"OU7","href":"/apps/ou7","width":680,"height":560,"media":true,"pointerLock":true},"actions":[{"id":"open","kind":"open","label":"Play OU7","description":"Open your OU7 room.","href":"/apps/ou7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true}]}'
+  '{"noltbookVersion":"365K","version":"0.1.0","title":"OU7","summary":"Spy shooter for up to eight players. One map: the Embassy.","permissions":["media","pointer-lock"],"launch":{"href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true},"artifact":{"label":"OU7","href":"/apps/ur7","width":680,"height":560,"media":true,"pointerLock":true},"actions":[{"id":"open","kind":"open","label":"Play OU7","description":"Open your OU7 room.","href":"/apps/ur7","target":"embedded","width":1000,"height":720,"media":true,"pointerLock":true}]}'
 ::
 ++  gid-ok
-  |=  =gid:ou7
+  |=  =gid:ur7
   ^-  ?
   ?&  (gth (met 3 gid) 0)
       (lte (met 3 gid) 64)                      ::  a ship name; comets run to 56
@@ -52,17 +52,17 @@
 ::
 ++  main
   |=  who=@p
-  ^-  gid:ou7
+  ^-  gid:ur7
   (crip (slag 1 (scow %p who)))
 ::
 ++  fresh
   |=  [host=@p now=@da]
-  ^-  room:ou7
+  ^-  room:ur7
   [host ~ ~ now]
 ::
 ++  msg-gid
-  |=  =msg:ou7
-  ^-  gid:ou7
+  |=  =msg:ur7
+  ^-  gid:ur7
   ?-  -.msg
     %invite   gid.msg
     %decline  gid.msg
@@ -78,18 +78,18 @@
 ::  room rules, shared by our own pokes and other ships'
 ::
 ++  seated
-  |=  [r=room:ou7 who=@p]
+  |=  [r=room:ur7 who=@p]
   ^-  ?
   !=(~ (find ~[who] slots.r))
 ::
 ::  a seat taken during a match joins the match
 ::
 ++  join
-  |=  [r=room:ou7 who=@p]
-  ^-  (each room:ou7 @t)
+  |=  [r=room:ur7 who=@p]
+  ^-  (each room:ur7 @t)
   ?:  (seated r who)  [%& r]
   ?:  (gte (lent slots.r) max-slots)  [%| 'the room is full']
-  =/  m=(unit match:ou7)
+  =/  m=(unit match:ur7)
     ?~  match.r  ~
     ?:  !=(~ (find ~[who] players.u.match.r))  match.r
     `u.match.r(players (snoc players.u.match.r who))
@@ -98,8 +98,8 @@
 ::  take a ship out of the room; a match without its server is over
 ::
 ++  drop
-  |=  [r=room:ou7 who=@p]
-  ^-  room:ou7
+  |=  [r=room:ur7 who=@p]
+  ^-  room:ur7
   =/  left-slots  (skip slots.r |=(s=@p =(s who)))
   =/  m  match.r
   ?~  m  [host.r left-slots ~ created.r]
@@ -109,8 +109,8 @@
   [host.r left-slots `u.m(players players) created.r]
 ::
 ++  begin
-  |=  [r=room:ou7 who=@p id=@t now=@da]
-  ^-  (each room:ou7 @t)
+  |=  [r=room:ur7 who=@p id=@t now=@da]
+  ^-  (each room:ur7 @t)
   ?.  (seated r who)  [%| 'take a seat first']
   ?^  match.r  [%| 'a match is already on']
   [%& [host.r slots.r `[id who slots.r now] created.r]]
@@ -118,8 +118,8 @@
 ::  the room's host or any player in the match may end it
 ::
 ++  finish
-  |=  [r=room:ou7 who=@p id=@t]
-  ^-  room:ou7
+  |=  [r=room:ur7 who=@p id=@t]
+  ^-  room:ur7
   =/  m  match.r
   ?~  m  r
   ?.  =(id id.u.m)  r
@@ -129,10 +129,10 @@
 ::  idle seats
 ::
 ++  any-seated
-  |=  rooms=(map gid:ou7 room:ou7)
+  |=  rooms=(map gid:ur7 room:ur7)
   ^-  ?
   %-  ~(any by rooms)
-  |=(r=room:ou7 ?=(^ slots.r))
+  |=(r=room:ur7 ?=(^ slots.r))
 ::
 ++  arm
   |=  now=@da
@@ -144,32 +144,32 @@
 ::  its clock now, so nobody is evicted without a full timeout
 ::
 ++  prune
-  |=  [now=@da rooms=(map gid:ou7 room:ou7) seen=(map [gid:ou7 @p] @da)]
-  ^-  (map [gid:ou7 @p] @da)
+  |=  [now=@da rooms=(map gid:ur7 room:ur7) seen=(map [gid:ur7 @p] @da)]
+  ^-  (map [gid:ur7 @p] @da)
   %-  ~(rep by rooms)
-  |=  [[g=gid:ou7 r=room:ou7] acc=(map [gid:ou7 @p] @da)]
+  |=  [[g=gid:ur7 r=room:ur7] acc=(map [gid:ur7 @p] @da)]
   %-  ~(gas by acc)
   %+  turn  slots.r
   |=  w=@p
   [[g w] (fall (~(get by seen) [g w]) now)]
 ::
 ++  evict
-  |=  [now=@da seen=(map [gid:ou7 @p] @da) =gid:ou7 r=room:ou7]
-  ^-  room:ou7
+  |=  [now=@da seen=(map [gid:ur7 @p] @da) =gid:ur7 r=room:ur7]
+  ^-  room:ur7
   =/  quiet=(list @p)
     %+  skim  slots.r
     |=  w=@p
     =/  last  (~(get by seen) [gid w])
     ?~  last  |
     (gth (sub now u.last) seat-timeout)
-  |-  ^-  room:ou7
+  |-  ^-  room:ur7
   ?~  quiet  r
   $(quiet t.quiet, r (drop r i.quiet))
 ::
 ::  json for our own frontend
 ::
 ++  room-json
-  |=  [=gid:ou7 r=room:ou7]
+  |=  [=gid:ur7 r=room:ur7]
   ^-  json
   =/  ships  |=(l=(list @p) ^-(json [%a (turn l |=(w=@p ^-(json s+(scot %p w))))]))
   %-  pairs:enjs:format
@@ -193,31 +193,31 @@
   [%give %fact ~[/updates] %json !>(jon)]
 ::
 ++  give-room
-  |=  [=gid:ou7 r=room:ou7]
+  |=  [=gid:ur7 r=room:ur7]
   ^-  card
   (fact (frond:enjs:format 'room' (room-json gid r)))
 ::
 ++  give-gone
-  |=  =gid:ou7
+  |=  =gid:ur7
   ^-  card
   (fact (frond:enjs:format 'gone' s+gid))
 ::
 ++  give-note
-  |=  [=gid:ou7 text=@t]
+  |=  [=gid:ur7 text=@t]
   ^-  card
   %-  fact
   %+  frond:enjs:format  'note'
   (pairs:enjs:format ~[['gid' s+gid] ['text' s+text]])
 ::
 ++  give-invite
-  |=  [=gid:ou7 host=@p]
+  |=  [=gid:ur7 host=@p]
   ^-  card
   %-  fact
   %+  frond:enjs:format  'invite'
   (pairs:enjs:format ~[['gid' s+gid] ['host' s+(scot %p host)]])
 ::
 ++  give-relay
-  |=  [=gid:ou7 from=@p body=@t]
+  |=  [=gid:ur7 from=@p body=@t]
   ^-  card
   %-  fact
   %+  frond:enjs:format  'relay'
@@ -227,9 +227,9 @@
 ::  our room changed: tell followers and our own pages
 ::
 ++  publish
-  |=  [=gid:ou7 r=room:ou7]
+  |=  [=gid:ur7 r=room:ur7]
   ^-  (list card)
-  :~  [%give %fact ~[[%room gid ~]] %ou7-update !>(`update:ou7`[%room gid r])]
+  :~  [%give %fact ~[[%room gid ~]] %ur7-update !>(`update:ur7`[%room gid r])]
       (give-room gid r)
   ==
 ::
@@ -237,15 +237,15 @@
 ::  invite (worth reporting) from a dropped relay (not).
 ::
 ++  send
-  |=  [who=@p =msg:ou7]
+  |=  [who=@p =msg:ur7]
   ^-  card
   :*  %pass  [%msg (msg-gid msg) -.msg ~]
-      %agent  [who %ou7]
-      %poke  %ou7-msg  !>(msg)
+      %agent  [who %ur7]
+      %poke  %ur7-msg  !>(msg)
   ==
 ::
 ++  follow-wire
-  |=  [=gid:ou7 host=@p]
+  |=  [=gid:ur7 host=@p]
   ^-  wire
   [%room gid (scot %p host) ~]
 ::
@@ -253,11 +253,11 @@
 ::  wire would crash)
 ::
 ++  follow
-  |=  [=bowl:gall mirror=(map gid:ou7 room:ou7) =gid:ou7 host=@p]
+  |=  [=bowl:gall mirror=(map gid:ur7 room:ur7) =gid:ur7 host=@p]
   ^-  (list card)
   ?:  (~(has by mirror) gid)  ~
-  ?:  (~(has by wex.bowl) [(follow-wire gid host) host %ou7])  ~
-  ~[[%pass (follow-wire gid host) %agent [host %ou7] %watch [%room gid ~]]]
+  ?:  (~(has by wex.bowl) [(follow-wire gid host) host %ur7])  ~
+  ~[[%pass (follow-wire gid host) %agent [host %ur7] %watch [%room gid ~]]]
 ::
 ::  files served from this desk, with how to send them.  The game and
 ::  three.js are named with a version in the query string, so they cache
@@ -266,12 +266,12 @@
 ++  asset
   |=  pax=tape
   ^-  (unit [=path type=@t kind=?(%text %wain) cache=?])
-  ?:  =(pax "/apps/ou7/three.js")
-    `[/lib/ou7/three/js 'application/javascript' %text %.y]
-  ?:  =(pax "/apps/ou7/game.js")
-    `[/lib/ou7/game/js 'application/javascript' %text %.y]
-  ?:  =(pax "/apps/ou7/licenses.txt")
-    `[/lib/ou7/licenses/txt 'text/plain; charset=utf-8' %wain %.n]
+  ?:  =(pax "/apps/ur7/three.js")
+    `[/lib/ur7/three/js 'application/javascript' %text %.y]
+  ?:  =(pax "/apps/ur7/game.js")
+    `[/lib/ur7/game/js 'application/javascript' %text %.y]
+  ?:  =(pax "/apps/ur7/licenses.txt")
+    `[/lib/ur7/licenses/txt 'text/plain; charset=utf-8' %wain %.n]
   ~
 --
 ::
@@ -286,7 +286,7 @@
 ++  on-init
   ^-  (quip card _this)
   :_  this(rooms (~(put by rooms) (main our.bowl) (fresh our.bowl now.bowl)))
-  ~[[%pass /eyre-bind %arvo %e %connect [~ /apps/ou7] %ou7]]
+  ~[[%pass /eyre-bind %arvo %e %connect [~ /apps/ur7] %ur7]]
 ::
 ++  on-save  !>(state)
 ::
@@ -308,16 +308,16 @@
   |=  [=mark =vase]
   ^-  (quip card _this)
   ?+    mark  (on-poke:def mark vase)
-      %ou7-action
+      %ur7-action
     ?>  =(src.bowl our.bowl)
-    =/  act  !<(action:ou7 vase)
+    =/  act  !<(action:ur7 vase)
     ?-    -.act
         %host
       ::  make sure our one room is there; .gid is ignored
       =/  g  (main our.bowl)
       =/  r  (~(get by rooms) g)
       ?^  r  [~[(give-room g u.r)] this]
-      =/  new=room:ou7  (fresh our.bowl now.bowl)
+      =/  new=room:ur7  (fresh our.bowl now.bowl)
       :_  this(rooms (~(put by rooms) g new))
       (publish g new)
     ::
@@ -397,7 +397,7 @@
       =/  cards=(list card)
         ;:  weld
           ?~(host ~ ~[(send u.host [%decline gid.act])])
-          ?~(from ~ ~[[%pass (follow-wire gid.act u.from) %agent [u.from %ou7] %leave ~]])
+          ?~(from ~ ~[[%pass (follow-wire gid.act u.from) %agent [u.from %ur7] %leave ~]])
           ~[(give-gone gid.act)]
         ==
       :-  cards
@@ -410,10 +410,10 @@
       [~[(send to.act [%relay gid.act body.act])] this]
     ==
   ::
-      %ou7-msg
-    =/  =msg:ou7  !<(msg:ou7 vase)
+      %ur7-msg
+    =/  =msg:ur7  !<(msg:ur7 vase)
     =/  who=@p  src.bowl
-    =/  =gid:ou7  (msg-gid msg)
+    =/  =gid:ur7  (msg-gid msg)
     ?-    -.msg
         %invite
       ?.  (gid-ok gid)  `this
@@ -491,7 +491,7 @@
     =/  pax=tape
       =/  q  (find "?" url)
       ?~(q url (scag u.q url))
-    ?:  =(pax "/apps/ou7/noltbook.json")
+    ?:  =(pax "/apps/ur7/noltbook.json")
       :_  this
       %+  give-simple-payload:app:server  eyre-id
       :-  [200 ~[['content-type' 'application/json'] ['cache-control' 'no-store']]]
@@ -503,7 +503,7 @@
       'no-store'
     =/  body=octs
       ?~  file
-        (as-octs:mimes:html .^(@ %cx (weld base /lib/ou7/index/html)))
+        (as-octs:mimes:html .^(@ %cx (weld base /lib/ur7/index/html)))
       ?-  kind.u.file
         %text  (as-octs:mimes:html .^(@ %cx (weld base path.u.file)))
         %wain  (as-octs:mimes:html (of-wain:format .^(wain %cx (weld base path.u.file))))
@@ -525,7 +525,7 @@
     ?>  =(src.bowl our.bowl)
     =/  inv=(list json)
       %+  turn  ~(tap by invites)
-      |=  [g=gid:ou7 h=@p]
+      |=  [g=gid:ur7 h=@p]
       (pairs:enjs:format ~[['gid' s+g] ['host' s+(scot %p h)]])
     :_  this
     :~  :*  %give  %fact  ~  %json
@@ -540,10 +540,10 @@
   ::
       [%room @ ~]
     ::  anyone holding the gid may follow; an unknown gid nacks the watch
-    =/  g=gid:ou7  i.t.path
+    =/  g=gid:ur7  i.t.path
     =/  r  (~(get by rooms) g)
     ?~  r  ~|(%no-such-room !!)
-    :_(this ~[[%give %fact ~ %ou7-update !>(`update:ou7`[%room g u.r])]])
+    :_(this ~[[%give %fact ~ %ur7-update !>(`update:ur7`[%room g u.r])]])
   ==
 ::
 ++  on-peek
@@ -563,10 +563,10 @@
     ?~  p.sign  `this
     ::  a failed join or invite is worth a line; a dropped relay is not
     ?.  ?=(?(%join %invite) i.t.t.wire)  `this
-    [~[(give-note i.t.wire 'their ship refused -- is %ou7 installed there?')] this]
+    [~[(give-note i.t.wire 'their ship refused -- is %ur7 installed there?')] this]
   ::
       [%room @ @ ~]
-    =/  =gid:ou7  i.t.wire
+    =/  =gid:ur7  i.t.wire
     =/  host=@p  (slav %p i.t.t.wire)
     ?-    -.sign
         %poke-ack  `this
@@ -579,11 +579,11 @@
     ::
         %kick
       ?.  |((~(has by mirror) gid) (~(has by invites) gid))  `this
-      [~[[%pass wire %agent [host %ou7] %watch [%room gid ~]]] this]
+      [~[[%pass wire %agent [host %ur7] %watch [%room gid ~]]] this]
     ::
         %fact
-      ?.  =(%ou7-update p.cage.sign)  `this
-      =/  upd  !<(update:ou7 q.cage.sign)
+      ?.  =(%ur7-update p.cage.sign)  `this
+      =/  upd  !<(update:ur7 q.cage.sign)
       ?.  &(=(gid.upd gid) =(host.room.upd host))  `this
       :_  this(mirror (~(put by mirror) gid room.upd))
       ~[(give-room gid room.upd)]
@@ -603,10 +603,10 @@
     ?.  ?&(?=(^ due) (gte now.bowl u.due))  `this
     =.  sweep  ~
     =.  seen  (prune now.bowl rooms seen)
-    =/  changed=(list [gid:ou7 room:ou7])
+    =/  changed=(list [gid:ur7 room:ur7])
       %+  murn  ~(tap by rooms)
-      |=  [g=gid:ou7 r=room:ou7]
-      ^-  (unit [gid:ou7 room:ou7])
+      |=  [g=gid:ur7 r=room:ur7]
+      ^-  (unit [gid:ur7 room:ur7])
       =/  n  (evict now.bowl seen g r)
       ?:(=(n r) ~ `[g n])
     =.  rooms  (~(gas by rooms) changed)

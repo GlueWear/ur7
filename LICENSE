@@ -23,6 +23,6 @@ SOFTWARE.
 ---
 
 This licence covers OU7's own code, including the map, models, textures and
-sounds, which game.js makes in code. It does not cover lib/ou7/three.js:
+sounds, which game.js makes in code. It does not cover lib/ur7/three.js:
 three.js 0.170.0, Copyright 2010-2024 three.js authors, also MIT-licensed. Its
-full notice is in lib/ou7/licenses.txt.
+full notice is in lib/ur7/licenses.txt.

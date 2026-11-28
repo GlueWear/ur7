@@ -1,4 +1,4 @@
-::  sur/ou7 -- rooms, seats and the ship-to-ship vocabulary for %ou7.
+::  sur/ur7 -- rooms, seats and the ship-to-ship vocabulary for %ur7.
 ::
 ::  Every ship has one room, filed under its own name without the sig.
 ::  The room's host decides who holds its eight seats (first come, first

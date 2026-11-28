@@ -1,11 +1,11 @@
 OU7 -- licences
 ===============
 
-OU7's own code (the agent, marks and pages: app/, sur/, mar/ou7-*, lib/ou7/index.html
-and lib/ou7/game.js) is MIT-licensed. The map, models, textures and sounds are made in
+OU7's own code (the agent, marks and pages: app/, sur/, mar/ur7-*, lib/ur7/index.html
+and lib/ur7/game.js) is MIT-licensed. The map, models, textures and sounds are made in
 code by game.js and are part of it.
 
-three.js (lib/ou7/three.js), version 0.170.0, https://threejs.org
+three.js (lib/ur7/three.js), version 0.170.0, https://threejs.org
 -----------------------------------------------------------------
 
 The MIT License
